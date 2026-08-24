@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Vantage</title>
+<title>Vantage Research Edition</title>
 <style>
 :root{
   --bg:#0b0d11; --panel:#12151c; --panel2:#181c26; --hover:#1b202c;
@@ -21,8 +21,9 @@
 html,body{height:100%}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
-input,select{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;outline:none;width:100%}
-input:focus{border-color:var(--accent)}
+input,select,textarea{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;outline:none;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+textarea{min-height:92px;resize:vertical;line-height:1.45}
 canvas{display:block;width:100%}
 .num{font-variant-numeric:tabular-nums;letter-spacing:.01em}
 #app{min-height:100%;display:flex;flex-direction:column}
@@ -34,6 +35,7 @@ canvas{display:block;width:100%}
 .modepill{font-size:10.5px;font-weight:600;letter-spacing:.14em;padding:4px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);text-transform:uppercase}
 .modepill.live{color:var(--up);border-color:rgba(63,191,138,.45)}
 .modepill.demo{color:var(--accent);border-color:rgba(228,183,92,.45)}
+.modepill.stale{color:#f1a75b;border-color:rgba(241,167,91,.45)}
 .spacer{flex:1}
 .iconbtn{display:flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:13.5px}
 .iconbtn:hover{border-color:var(--line2);color:var(--text)}
@@ -140,6 +142,37 @@ canvas{display:block;width:100%}
 .narr{margin-top:16px;display:flex;flex-direction:column;gap:9px}
 .narr p{color:var(--soft);font-size:14px;border-left:2px solid var(--line2);padding-left:12px}
 .srcpill{font-size:10px;font-weight:700;letter-spacing:.12em;padding:3px 8px;border-radius:6px;border:1px solid var(--line2);color:var(--faint)}
+.srcpill.live{color:var(--up);border-color:rgba(63,191,138,.4)}
+.srcpill.stale{color:#f1a75b;border-color:rgba(241,167,91,.4)}
+.srcpill.error{color:var(--down);border-color:rgba(224,87,79,.4)}
+.datahealth{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.datahealth>div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.datahealth .dk{display:block;color:var(--faint);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.datahealth .dv{display:block;color:var(--soft);font-size:12.5px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.researchgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.researchcard{position:relative}
+.researchcard .thesis{color:var(--soft);font-size:14px;margin-top:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.researchmeta{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.micro{font-size:11.5px;color:var(--muted);padding:3px 8px;border:1px solid var(--line);border-radius:999px}
+.micro.good{color:var(--up);border-color:rgba(63,191,138,.35)}
+.micro.warn{color:#f1a75b;border-color:rgba(241,167,91,.35)}
+.micro.bad{color:var(--down);border-color:rgba(224,87,79,.35)}
+.gate{padding:12px 14px;border-radius:12px;border:1px solid var(--line2);margin-top:14px;font-size:13.5px}
+.gate.pass{border-color:rgba(63,191,138,.4);background:rgba(63,191,138,.07);color:#78d8b1}
+.gate.block{border-color:rgba(224,87,79,.4);background:rgba(224,87,79,.07);color:#ed918b}
+.gate ul{margin:7px 0 0 18px;color:var(--soft)}
+.lensgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.lens{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px}
+.lens h4{font-family:var(--serif);font-size:16px;margin-bottom:6px}
+.lens p,.lens li{font-size:13px;color:var(--soft)}
+.lens ul{margin:7px 0 0 17px}
+.timeline{margin-top:14px;border-left:1px solid var(--line2);padding-left:15px;display:flex;flex-direction:column;gap:13px}
+.event{position:relative}
+.event::before{content:"";position:absolute;left:-20px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.event .when{font-size:11px;color:var(--faint)}
+.event .what{font-size:13.5px;color:var(--soft);margin-top:2px}
+.split3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.panel.wide{width:min(900px,100%)}
 
 /* Banners, toasts, misc */
 .banner{margin:14px 22px 0;padding:11px 15px;border:1px solid rgba(228,183,92,.4);background:rgba(228,183,92,.07);color:var(--accent);border-radius:12px;font-size:13.5px}
@@ -165,12 +198,15 @@ details.how .body{margin-top:10px;color:var(--soft);font-size:14px;display:flex;
   .row{grid-template-columns:34px 66px minmax(0,1fr) 86px 74px 130px}
   .sparkhide{display:none}
   .statgrid{grid-template-columns:1fr 1fr}
+  .researchgrid,.lensgrid{grid-template-columns:1fr}
 }
 @media (max-width:560px){
   .grid3,.grid2{grid-template-columns:1fr}
   .row{grid-template-columns:32px 62px minmax(0,1fr) 80px 120px}
   .chghide{display:none}
   .wrap{padding:20px 14px 80px}
+  .datahealth{grid-template-columns:1fr}
+  .split3{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -254,11 +290,14 @@ function rsi(a, n) {
     const up = d > 0 ? d : 0, dn = d < 0 ? -d : 0;
     if (i <= n) {
       g += up; l += dn;
-      if (i === n) { g /= n; l /= n; out[i] = l === 0 ? 100 : 100 - 100 / (1 + g / l); }
+      if (i === n) {
+        g /= n; l /= n;
+        out[i] = g === 0 && l === 0 ? 50 : l === 0 ? 100 : g === 0 ? 0 : 100 - 100 / (1 + g / l);
+      }
     } else {
       g = (g * (n - 1) + up) / n;
       l = (l * (n - 1) + dn) / n;
-      out[i] = l === 0 ? 100 : 100 - 100 / (1 + g / l);
+      out[i] = g === 0 && l === 0 ? 50 : l === 0 ? 100 : g === 0 ? 0 : 100 - 100 / (1 + g / l);
     }
   }
   return out;
@@ -380,7 +419,7 @@ function analyse(series) {
   else if (P < sma50 && sma20 < sma50) notes.push('Price sits below both key moving averages, so the medium term trend is working against it.');
   else notes.push('The moving averages are mixed, which usually marks a trend in transition.');
 
-  if (rsiNow >= 70) notes.push('RSI at ' + rsiNow.toFixed(0) + ' is in overbought territory. That reflects strength, but entries here have historically poor risk to reward and mean reversion risk is elevated.');
+  if (rsiNow >= 70) notes.push('RSI at ' + rsiNow.toFixed(0) + ' is in overbought territory. That reflects strength, but mean reversion risk may be elevated.');
   else if (rsiNow <= 30) notes.push('RSI at ' + rsiNow.toFixed(0) + ' is oversold. Bounce candidates come from this zone, though oversold can stay oversold inside a downtrend.');
   else notes.push('Momentum is moderate, with RSI at ' + rsiNow.toFixed(0) + ' and a ' + (roc14 >= 0 ? 'positive' : 'negative') + ' 14 day rate of change of ' + (roc14 * 100).toFixed(1) + ' percent.');
 
@@ -388,10 +427,10 @@ function analyse(series) {
   else if (Math.abs(z) >= 1.2) notes.push('The price is ' + Math.abs(z).toFixed(1) + 'σ ' + (z > 0 ? 'above' : 'below') + ' its 50 day mean, moderately stretched.');
   else notes.push('The price is within about one standard deviation of its 50 day mean, so nothing is statistically stretched here.');
 
-  if (score >= 45) notes.push('Composite reading: strong bullish setup. This is the profile momentum screens flag, typically paired with position sizing and a predefined exit rather than taken on faith.');
+  if (score >= 45) notes.push('Composite reading: strong bullish setup. Momentum screens often flag this profile, but it still requires independent research and predefined risk limits.');
   else if (score >= 15) notes.push('Composite reading: bullish lean. Trend followers would call this constructive but not compelling.');
   else if (score > -15) notes.push('Composite reading: neutral. The pillars are pulling in different directions, which is the honest state most of the time.');
-  else if (score > -45) notes.push('Composite reading: bearish lean. Rallies inside this profile tend to be sold.');
+  else if (score > -45) notes.push('Composite reading: bearish lean. Trend and momentum are currently weak, without implying what price will do next.');
   else notes.push('Composite reading: strong bearish setup. Falling knives look statistically cheap the whole way down, which is why the stretch pillar alone never drives the score.');
 
   return {
@@ -512,15 +551,42 @@ const store = (function () {
   }
 })();
 
-const DBKEY = 'vantage.db.v1';
-let DB = { profiles: [], settings: { apiKey: '' } };
+const DBKEY = 'vantage.db.v3';
+const LEGACY_DBKEYS = ['vantage.db.v2', 'vantage.db.v1'];
+const DEFAULT_SETTINGS = {
+  provider: 'twelvedata',
+  apiKeys: { twelvedata: '', massive: '' },
+  validated: { twelvedata: false, massive: false },
+  validatedAt: { twelvedata: null, massive: null }
+};
+let DB = { profiles: [], settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)) };
+
+function normaliseProfile(p) {
+  const out = Object.assign({}, p);
+  out.favs = Array.isArray(p.favs) ? p.favs : [];
+  out.research = p.research && typeof p.research === 'object' ? p.research : {};
+  out.journal = Array.isArray(p.journal) ? p.journal : [];
+  return out;
+}
+
+function normaliseSettings(s) {
+  const out = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+  if (!s || typeof s !== 'object') return out;
+  if (s.provider === 'massive' || s.provider === 'twelvedata') out.provider = s.provider;
+  if (s.apiKeys) Object.keys(out.apiKeys).forEach(k => { if (typeof s.apiKeys[k] === 'string') out.apiKeys[k] = s.apiKeys[k]; });
+  if (s.validated) Object.keys(out.validated).forEach(k => { out.validated[k] = s.validated[k] === true; });
+  if (s.validatedAt) Object.keys(out.validatedAt).forEach(k => { if (Number.isFinite(s.validatedAt[k])) out.validatedAt[k] = s.validatedAt[k]; });
+  /* A v1 key is migrated but deliberately requires a fresh validation. */
+  if (typeof s.apiKey === 'string' && s.apiKey) out.apiKeys.twelvedata = s.apiKey;
+  return out;
+}
 
 function loadDB() {
   try {
-    const raw = store.read(DBKEY);
+    const raw = store.read(DBKEY) || LEGACY_DBKEYS.map(k => store.read(k)).find(Boolean);
     if (raw) {
       const d = JSON.parse(raw);
-      if (d && Array.isArray(d.profiles)) DB = { profiles: d.profiles, settings: d.settings || { apiKey: '' } };
+      if (d && Array.isArray(d.profiles)) DB = { profiles: d.profiles.map(normaliseProfile), settings: normaliseSettings(d.settings) };
     }
   } catch (e) { /* corrupt store, start clean */ }
 }
@@ -554,14 +620,20 @@ const state = {
   profile: null,
   tab: 'home',
   detail: null,
+  researchDetail: null,
+  researchEdit: null,
+  reviewing: null,
+  researchErr: '',
   filter: 'all',
   query: '',
   live: false,
   netBlocked: false,
+  providerDraft: 'twelvedata',
+  errors: {},
   loadingUni: false,
   loadedLive: 0,
   session: [],          /* symbols added via search this session */
-  series: {},           /* sym -> {t,c,v,src,fetchedAt} */
+  series: {},           /* sym -> {t,c,v,src,provider,status,fetchedAt,lastBarAt} */
   lock: { pid: null, creating: false, err: '' }
 };
 const anaCache = {};
@@ -570,56 +642,118 @@ const anaCache = {};
 
 const CACHE_MS = 15 * 60 * 1000;
 const callLog = [];
-const MAX_PER_MIN = 7;
+const PROVIDERS = {
+  twelvedata: {
+    name: 'Twelve Data', short: 'Twelve Data', mode: 'Daily bars', maxPerMin: 7,
+    note: 'Daily prices are split-adjusted. The default US feed is partial-market data; treat reported volume with care.'
+  },
+  massive: {
+    name: 'Massive', short: 'Massive EOD', mode: 'End of day', maxPerMin: 5,
+    note: 'Free US end-of-day aggregates with split adjustment. Updates are designed for after-market research, not intraday trading.'
+  }
+};
 
-function throttleSlot() {
+function providerId() { return DB.settings.provider || 'twelvedata'; }
+function providerInfo(id) { return PROVIDERS[id] || PROVIDERS.twelvedata; }
+function providerKey(id) { return (DB.settings.apiKeys && DB.settings.apiKeys[id]) || ''; }
+function hasValidatedProvider() {
+  const id = providerId();
+  return !!providerKey(id) && DB.settings.validated && DB.settings.validated[id] === true;
+}
+
+function throttleSlot(id) {
   return new Promise(resolve => {
     const attempt = () => {
       const now = Date.now();
       while (callLog.length && now - callLog[0] > 60000) callLog.shift();
-      if (callLog.length < MAX_PER_MIN) { callLog.push(now); resolve(); }
+      if (callLog.length < providerInfo(id).maxPerMin) { callLog.push(now); resolve(); }
       else setTimeout(attempt, 60000 - (now - callLog[0]) + 150);
     };
     attempt();
   });
 }
 
-async function fetchTD(sym) {
-  const key = DB.settings.apiKey;
+function validateSeries(series, sym) {
+  if (!series || !Array.isArray(series.t) || !Array.isArray(series.c) || series.t.length !== series.c.length) throw new Error('Malformed data for ' + sym);
+  if (series.c.length < 60) throw new Error('Only ' + series.c.length + ' daily bars returned; at least 60 are required');
+  for (let i = 0; i < series.c.length; i++) {
+    if (!Number.isFinite(series.t[i]) || !Number.isFinite(series.c[i]) || series.c[i] <= 0) throw new Error('Invalid price data for ' + sym);
+    if (i && series.t[i] <= series.t[i - 1]) throw new Error('Dates are duplicated or out of order for ' + sym);
+  }
+  series.lastBarAt = series.t[series.t.length - 1];
+  series.fetchedAt = Date.now();
+  series.status = 'live';
+  return series;
+}
+
+async function fetchTD(sym, key) {
   const url = 'https://api.twelvedata.com/time_series?symbol=' + encodeURIComponent(sym) +
     '&interval=1day&outputsize=130&apikey=' + encodeURIComponent(key);
   const res = await fetch(url);
+  if (!res.ok) throw new Error('Twelve Data HTTP ' + res.status);
   const j = await res.json();
   if (j.status === 'error' || !j.values) throw new Error(j.message || 'No data returned for ' + sym);
   const vals = j.values.slice().reverse();
-  return {
+  return validateSeries({
     t: vals.map(v => new Date(v.datetime).getTime()),
     c: vals.map(v => parseFloat(v.close)),
     v: vals.map(v => parseFloat(v.volume || 0)),
-    src: 'live',
-    fetchedAt: Date.now()
-  };
+    src: 'live', provider: 'twelvedata', adjustedSplits: true, adjustedDividends: false,
+    coverage: 'Default US feed; reported volume may be partial'
+  }, sym);
+}
+
+function isoDate(d) { return d.toISOString().slice(0, 10); }
+
+async function fetchMassive(sym, key) {
+  const to = new Date();
+  const from = new Date(to.getTime() - 240 * 86400000);
+  const url = 'https://api.massive.com/v2/aggs/ticker/' + encodeURIComponent(sym) + '/range/1/day/' +
+    isoDate(from) + '/' + isoDate(to) + '?adjusted=true&sort=asc&limit=500&apiKey=' + encodeURIComponent(key);
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Massive HTTP ' + res.status);
+  const j = await res.json();
+  if (j.status !== 'OK' || !Array.isArray(j.results)) throw new Error(j.error || j.message || 'No data returned for ' + sym);
+  return validateSeries({
+    t: j.results.map(v => Number(v.t)),
+    c: j.results.map(v => Number(v.c)),
+    v: j.results.map(v => Number(v.v || 0)),
+    src: 'live', provider: 'massive', adjustedSplits: j.adjusted !== false, adjustedDividends: false,
+    coverage: 'US consolidated end-of-day aggregates'
+  }, sym);
+}
+
+async function fetchProvider(sym, id, key) {
+  if (id === 'massive') return fetchMassive(sym, key);
+  return fetchTD(sym, key);
 }
 
 async function getSeries(sym) {
   const cached = state.series[sym];
-  if (cached && (cached.src === 'sim' || Date.now() - cached.fetchedAt < CACHE_MS)) return cached;
+  const id = providerId();
+  if (cached && (cached.src === 'sim' && !state.live)) return cached;
+  if (cached && cached.provider === id && Date.now() - cached.fetchedAt < CACHE_MS) return cached;
   if (!state.live) {
     const s = genDemoSeries(sym); s.fetchedAt = Date.now();
+    s.lastBarAt = s.t[s.t.length - 1]; s.status = 'simulated'; s.provider = 'demo';
     state.series[sym] = s; delete anaCache[sym];
     return s;
   }
-  await throttleSlot();
+  await throttleSlot(id);
   try {
-    const s = await fetchTD(sym);
+    const s = await fetchProvider(sym, id, providerKey(id));
     state.series[sym] = s; delete anaCache[sym];
+    delete state.errors[sym];
     state.netBlocked = false;
     return s;
   } catch (e) {
     if (e instanceof TypeError) state.netBlocked = true;
-    const s = genDemoSeries(sym); s.fetchedAt = Date.now();
-    state.series[sym] = s; delete anaCache[sym];
-    return s;
+    state.errors[sym] = e.message || 'Data request failed';
+    if (cached && cached.provider === id) {
+      cached.status = 'stale'; cached.lastError = state.errors[sym];
+      return cached;
+    }
+    return null;
   }
 }
 
@@ -643,6 +777,23 @@ function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<'
 function money(x) { return '$' + x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 function pct(x) { return (x >= 0 ? '+' : '') + (x * 100).toFixed(2) + '%'; }
 function chgCls(x) { return x >= 0 ? 'pos' : 'neg'; }
+function shortDate(ms) { return Number.isFinite(ms) ? new Date(ms).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Unknown'; }
+function sourceLabel(s) {
+  if (!s || s.src === 'sim') return 'SIMULATED';
+  const base = providerInfo(s.provider).short.toUpperCase();
+  return s.status === 'stale' ? base + ' · STALE' : base;
+}
+function sourceClass(s) { return !s || s.src === 'sim' ? '' : s.status === 'stale' ? ' stale' : ' live'; }
+function dataHealthHtml(s) {
+  if (!s) return '';
+  const provider = s.src === 'sim' ? 'Demo generator' : providerInfo(s.provider).name;
+  const freshness = s.status === 'stale' ? 'Stale — refresh failed' : s.src === 'sim' ? 'Simulated' : 'Available';
+  return '<div class="datahealth">' +
+    '<div><span class="dk">Source</span><span class="dv">' + esc(provider) + '</span></div>' +
+    '<div><span class="dk">Latest bar</span><span class="dv">' + shortDate(s.lastBarAt) + '</span></div>' +
+    '<div><span class="dk">Status</span><span class="dv">' + esc(freshness) + '</span></div>' +
+    '</div>' + (s.lastError ? '<div class="err" style="text-align:left">Last refresh failed: ' + esc(s.lastError) + '</div>' : '');
+}
 
 /* ============ markup builders ============ */
 
@@ -712,9 +863,144 @@ function renderLock() {
       '</div><button class="btn" style="width:100%;margin-top:14px" data-act="newprofile">New profile</button>';
   }
   return '<div class="lock"><div class="lockcard">' +
-    '<span class="wordmark"><i>V</i>antage</span><div class="tag">SIGNAL LEDGER FOR EQUITIES</div>' +
+    '<span class="wordmark"><i>V</i>antage</span><div class="tag">SIGNAL &amp; THESIS LEDGER FOR EQUITIES</div>' +
     (store.persistent ? '' : '<div class="banner" style="margin:18px 0 0">Preview sandbox: profiles and data will not persist after this session. Download the file and run it locally for full persistence.</div>') +
     inner + '</div></div>';
+}
+
+/* ============ research discipline ============ */
+
+function dateInputValue(ms) {
+  const d = ms ? new Date(ms) : new Date(Date.now() + 90 * 86400000);
+  return Number.isFinite(d.getTime()) ? d.toISOString().slice(0, 10) : '';
+}
+function splitLines(s) { return String(s || '').split(/\n+/).map(x => x.trim()).filter(Boolean); }
+function clone(x) { return JSON.parse(JSON.stringify(x)); }
+function researchFor(sym) { return state.profile && state.profile.research ? state.profile.research[sym] : null; }
+function newResearch(sym) {
+  return {
+    symbol: (sym || '').toUpperCase(), depth: 'quick', thesis: '', horizon: '1–3 years', confidence: 3,
+    assumptions: [], falsifiers: [], evidence: [], sources: [], bull: '', base: '', bear: '',
+    reviewAt: Date.now() + 90 * 86400000, status: 'active', createdAt: null, updatedAt: null,
+    versions: [], reviews: []
+  };
+}
+function researchSnapshot(r) {
+  return clone({
+    at: Date.now(), depth: r.depth, thesis: r.thesis, horizon: r.horizon, confidence: r.confidence,
+    assumptions: r.assumptions, falsifiers: r.falsifiers, evidence: r.evidence, sources: r.sources,
+    bull: r.bull, base: r.base, bear: r.bear, reviewAt: r.reviewAt, status: r.status
+  });
+}
+function gateResearch(r) {
+  const blockers = [], warnings = [];
+  if (!r.symbol || !/^[A-Z.]{1,8}$/.test(r.symbol)) blockers.push('A valid ticker is required.');
+  if ((r.thesis || '').trim().length < 20) blockers.push('State the thesis in at least 20 characters.');
+  if (!r.falsifiers || r.falsifiers.length < 1) blockers.push('Add at least one falsification condition.');
+  if (!Number.isFinite(r.reviewAt)) blockers.push('Set the next review date.');
+  if (r.depth === 'standard' || r.depth === 'deep') {
+    if (r.assumptions.length < 2) blockers.push('Standard research requires at least two key assumptions.');
+    if (r.falsifiers.length < 2) blockers.push('Standard research requires at least two falsifiers.');
+    if (r.evidence.length < 2) blockers.push('Standard research requires at least two evidence notes.');
+    if (!r.bull || !r.base || !r.bear) blockers.push('Complete Bull, Base and Bear scenarios.');
+  }
+  if (r.depth === 'deep') {
+    if (r.assumptions.length < 3) blockers.push('Deep research requires at least three assumptions.');
+    if (r.falsifiers.length < 3) blockers.push('Deep research requires at least three falsifiers.');
+    if (r.evidence.length < 3) blockers.push('Deep research requires at least three evidence notes.');
+    if (r.sources.length < 2) blockers.push('Deep research requires at least two source URLs or citations.');
+  }
+  if (r.confidence >= 5) warnings.push('Maximum confidence deserves an explicit explanation of what remains unknown.');
+  if (!r.sources.length) warnings.push('No source citations have been recorded.');
+  if (r.reviewAt < Date.now()) warnings.push('The scheduled review date has passed.');
+  return { pass: blockers.length === 0, blockers, warnings };
+}
+function gateHtml(g) {
+  const issues = g.pass ? g.warnings : g.blockers.concat(g.warnings);
+  return '<div class="gate ' + (g.pass ? 'pass' : 'block') + '"><b>' + (g.pass ? 'Self-review gate passed' : 'Self-review gate blocked') + '</b>' +
+    (issues.length ? '<ul>' + issues.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '<div style="margin-top:4px">Required fields are complete.</div>') + '</div>';
+}
+function researchDrift(r) {
+  if (!r.versions || !r.versions.length) return ['First recorded version.'];
+  const p = r.versions[r.versions.length - 1], changes = [];
+  if (p.thesis !== r.thesis) changes.push('Core thesis changed.');
+  if (p.confidence !== r.confidence) changes.push('Confidence changed from ' + p.confidence + '/5 to ' + r.confidence + '/5.');
+  if (p.status !== r.status) changes.push('Status changed from ' + p.status + ' to ' + r.status + '.');
+  if (JSON.stringify(p.assumptions) !== JSON.stringify(r.assumptions)) changes.push('Key assumptions changed.');
+  if (JSON.stringify(p.falsifiers) !== JSON.stringify(r.falsifiers)) changes.push('Falsification conditions changed.');
+  if (p.bull !== r.bull || p.base !== r.base || p.bear !== r.bear) changes.push('Scenario analysis changed.');
+  return changes.length ? changes : ['No material thesis drift since the previous saved version.'];
+}
+function lensPanel(r) {
+  const a = ana(r.symbol), s = state.series[r.symbol], numericScenario = /\d|[$£€¥%]/.test([r.bull, r.base, r.bear].join(' '));
+  const business = r.assumptions.length
+    ? '<ul>' + r.assumptions.slice(0, 3).map(x => '<li>Validate: ' + esc(x) + '</li>').join('') + '</ul>'
+    : '<p>No business assumptions recorded yet.</p>';
+  const valuation = r.bull && r.base && r.bear
+    ? '<p>Three scenarios are present. ' + (numericScenario ? 'At least one numeric anchor was detected; verify every unit and source.' : 'No numeric valuation anchor was detected.') + '</p>'
+    : '<p>Scenario analysis is incomplete; avoid treating the thesis as valued.</p>';
+  const risk = r.falsifiers.length
+    ? '<ul>' + r.falsifiers.slice(0, 3).map(x => '<li>Monitor: ' + esc(x) + '</li>').join('') + '</ul>'
+    : '<p>No falsification conditions recorded.</p>';
+  const market = a && s
+    ? '<p>' + esc(a.label.txt) + ' (' + (a.score > 0 ? '+' : '') + a.score + '). Trend ' + a.pillars.T.toFixed(2) + ', momentum ' + a.pillars.M.toFixed(2) + ', stretch ' + a.pillars.S.toFixed(2) + '. Source: ' + esc(sourceLabel(s)) + '.</p>'
+    : '<p>No validated market series is loaded for this ticker.</p>';
+  return '<div class="lensgrid">' +
+    '<div class="lens"><h4>Business analyst</h4><p>Tests the assumptions behind business quality; it does not invent fundamentals.</p>' + business + '</div>' +
+    '<div class="lens"><h4>Valuation analyst</h4>' + valuation + '</div>' +
+    '<div class="lens"><h4>Risk analyst</h4><p>Confidence: ' + r.confidence + '/5.</p>' + risk + '</div>' +
+    '<div class="lens"><h4>Market analyst</h4>' + market + '</div></div>';
+}
+function researchCardHtml(r) {
+  const g = gateResearch(r), due = r.reviewAt < Date.now();
+  return '<div class="card researchcard clicky" data-act="researchopen" data-sym="' + esc(r.symbol) + '">' +
+    '<div style="display:flex;align-items:center;gap:9px"><b class="sym" style="font-size:17px">' + esc(r.symbol) + '</b><span class="nm" style="flex:1">' + esc(metaFor(r.symbol).n) + '</span><span class="micro ' + (g.pass ? 'good' : 'bad') + '">' + (g.pass ? 'Gate passed' : 'Incomplete') + '</span></div>' +
+    '<div class="thesis">' + esc(r.thesis || 'No thesis recorded.') + '</div>' +
+    '<div class="researchmeta"><span class="micro">' + esc(r.depth) + '</span><span class="micro">confidence ' + r.confidence + '/5</span><span class="micro ' + (due ? 'bad' : '') + '">review ' + shortDate(r.reviewAt) + '</span><span class="micro">' + esc(r.status) + '</span></div></div>';
+}
+function renderResearch() {
+  const all = Object.values(state.profile.research || {}).sort((a, b) => (a.reviewAt || 0) - (b.reviewAt || 0));
+  const audit = (state.profile.journal || []).slice(-10).reverse();
+  return '<div style="display:flex;align-items:flex-start;gap:16px"><div style="flex:1"><div class="h1">Research ledger</div><div class="sub">Falsifiable theses, independent lenses and scheduled review.</div></div><button class="btn pri" data-act="researchnew">New thesis</button></div>' +
+    '<div class="grid3" style="margin-top:18px"><div class="card"><div class="klabel">Quick</div><span class="sub">Thesis, one falsifier and a review date.</span></div><div class="card"><div class="klabel">Standard</div><span class="sub">Assumptions, evidence and three scenarios.</span></div><div class="card"><div class="klabel">Deep</div><span class="sub">Stricter evidence coverage and source citations.</span></div></div>' +
+    (all.length ? '<div class="researchgrid">' + all.map(researchCardHtml).join('') + '</div>' : '<div class="empty" style="margin-top:36px"><div class="h">No research theses yet</div>Start with one company, one thesis and one condition that would prove you wrong.<div style="margin-top:14px"><button class="btn pri" data-act="researchnew">Create first thesis</button></div></div>') +
+    (audit.length ? '<div class="sect"><div class="secttitle">Decision audit trail</div><div class="timeline">' + audit.map(e => '<div class="event"><div class="when">' + shortDate(e.at) + ' · ' + esc(e.type) + ' · ' + esc(e.symbol) + '</div><div class="what">' + esc(e.summary) + '</div></div>').join('') + '</div></div>' : '') + footHtml();
+}
+function renderResearchEditor() {
+  const r = state.researchEdit; if (!r) return '';
+  const g = gateResearch(r);
+  const options = [['quick','Quick'],['standard','Standard'],['deep','Deep']].map(x => '<option value="' + x[0] + '"' + (r.depth === x[0] ? ' selected' : '') + '>' + x[1] + '</option>').join('');
+  return '<div class="ovl" data-act="researchcancel"><div class="panel wide" data-stop="1"><div class="panelhead"><div style="flex:1"><div class="h1">' + (researchFor(r.symbol) ? 'Edit thesis' : 'New thesis') + '</div><div class="sub">The selected depth controls what the self-review gate requires.</div></div><button class="iconbtn" data-act="researchcancel">Close</button></div>' +
+    (state.researchErr ? '<div class="err" style="text-align:left">' + esc(state.researchErr) + '</div>' : '') +
+    '<div class="grid2" style="margin-top:18px"><div class="field"><label>Ticker</label><input id="rSym" maxlength="8" value="' + esc(r.symbol) + '"></div><div class="field"><label>Research depth</label><select id="rDepth">' + options + '</select></div></div>' +
+    '<div class="field"><label>Core thesis</label><textarea id="rThesis" placeholder="Why might the market be wrong, and over what horizon?">' + esc(r.thesis) + '</textarea></div>' +
+    '<div class="grid2"><div class="field"><label>Time horizon</label><input id="rHorizon" value="' + esc(r.horizon) + '"></div><div class="field"><label>Confidence (1–5)</label><select id="rConfidence">' + [1,2,3,4,5].map(n => '<option value="' + n + '"' + (r.confidence === n ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></div></div>' +
+    '<div class="grid2"><div class="field"><label>Key assumptions — one per line</label><textarea id="rAssumptions">' + esc(r.assumptions.join('\n')) + '</textarea></div><div class="field"><label>Falsification conditions — one per line</label><textarea id="rFalsifiers">' + esc(r.falsifiers.join('\n')) + '</textarea></div></div>' +
+    '<div class="grid2"><div class="field"><label>Evidence notes — one per line</label><textarea id="rEvidence">' + esc(r.evidence.join('\n')) + '</textarea></div><div class="field"><label>Source URLs or citations — one per line</label><textarea id="rSources">' + esc(r.sources.join('\n')) + '</textarea></div></div>' +
+    '<div class="split3"><div class="field"><label>Bull scenario</label><textarea id="rBull">' + esc(r.bull) + '</textarea></div><div class="field"><label>Base scenario</label><textarea id="rBase">' + esc(r.base) + '</textarea></div><div class="field"><label>Bear scenario</label><textarea id="rBear">' + esc(r.bear) + '</textarea></div></div>' +
+    '<div class="grid2"><div class="field"><label>Next review</label><input id="rReviewAt" type="date" value="' + dateInputValue(r.reviewAt) + '"></div><div class="field"><label>Thesis status</label><select id="rStatus">' + ['active','strengthened','weakened','falsified','closed'].map(x => '<option value="' + x + '"' + (r.status === x ? ' selected' : '') + '>' + x + '</option>').join('') + '</select></div></div>' +
+    gateHtml(g) + '<div style="display:flex;gap:9px;margin-top:16px"><button class="btn pri" data-act="researchsave">Run gate and save</button><button class="btn" data-act="researchcancel">Cancel</button></div></div></div>';
+}
+function renderResearchDetail() {
+  const r = researchFor(state.researchDetail); if (!r) return '';
+  const g = gateResearch(r), drift = researchDrift(r), events = (r.reviews || []).slice().reverse();
+  return '<div class="ovl" data-act="researchclose"><div class="panel wide" data-stop="1"><div class="panelhead"><div style="flex:1"><div style="display:flex;gap:9px;align-items:center"><b class="sym" style="font-size:19px">' + esc(r.symbol) + '</b><span class="micro">' + esc(r.depth) + '</span><span class="micro">' + esc(r.status) + '</span></div><div class="h1" style="margin-top:9px">Investment thesis</div></div><button class="iconbtn" data-act="researchclose">Close</button></div>' +
+    '<div class="card" style="margin-top:16px"><div class="klabel">Core thesis</div><p style="color:var(--soft)">' + esc(r.thesis) + '</p><div class="researchmeta"><span class="micro">horizon ' + esc(r.horizon) + '</span><span class="micro">confidence ' + r.confidence + '/5</span><span class="micro">review ' + shortDate(r.reviewAt) + '</span></div></div>' +
+    gateHtml(g) + '<div class="sect"><div class="secttitle">Independent research lenses</div>' + lensPanel(r) + '<div class="foot" style="margin-top:10px">These lenses organise recorded evidence and market statistics. They do not impersonate investors or generate missing facts.</div></div>' +
+    '<div class="grid2 sect"><div class="card"><div class="klabel">Assumptions</div>' + (r.assumptions.length ? '<ul style="margin-left:18px;color:var(--soft)">' + r.assumptions.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '<span class="sub">None recorded</span>') + '</div><div class="card"><div class="klabel">Falsifiers</div>' + (r.falsifiers.length ? '<ul style="margin-left:18px;color:var(--soft)">' + r.falsifiers.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '<span class="sub">None recorded</span>') + '</div></div>' +
+    '<div class="split3 sect"><div class="card"><div class="klabel">Bull</div><p style="color:var(--soft)">' + esc(r.bull || 'Not recorded') + '</p></div><div class="card"><div class="klabel">Base</div><p style="color:var(--soft)">' + esc(r.base || 'Not recorded') + '</p></div><div class="card"><div class="klabel">Bear</div><p style="color:var(--soft)">' + esc(r.bear || 'Not recorded') + '</p></div></div>' +
+    '<div class="grid2 sect"><div class="card"><div class="klabel">Thesis drift</div><ul style="margin-left:18px;color:var(--soft)">' + drift.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div><div class="card"><div class="klabel">Evidence coverage</div><div class="kv"><span>Evidence notes</span><b>' + r.evidence.length + '</b></div><div class="kv"><span>Sources</span><b>' + r.sources.length + '</b></div><div class="kv"><span>Saved versions</span><b>' + (r.versions || []).length + '</b></div></div></div>' +
+    '<div class="sect"><div class="secttitle">Review timeline</div>' + (events.length ? '<div class="timeline">' + events.map(e => '<div class="event"><div class="when">' + shortDate(e.at) + ' · confidence ' + e.confidence + '/5</div><div class="what"><b>' + esc(e.outcome) + '</b> — ' + esc(e.note) + '</div></div>').join('') + '</div>' : '<div class="empty">No reviews recorded yet.</div>') + '</div>' +
+    '<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:24px"><button class="btn pri" data-act="researchreview" data-sym="' + esc(r.symbol) + '">Record review</button><button class="btn" data-act="researchedit" data-sym="' + esc(r.symbol) + '">Edit thesis</button><button class="btn danger" data-act="researchdelete" data-sym="' + esc(r.symbol) + '">Delete thesis</button></div></div></div>';
+}
+function renderReviewEditor() {
+  const r = researchFor(state.reviewing); if (!r) return '';
+  return '<div class="ovl" data-act="reviewcancel"><div class="panel" data-stop="1"><div class="panelhead"><div style="flex:1"><div class="h1">Review ' + esc(r.symbol) + '</div><div class="sub">Record what changed before hindsight rewrites the original thesis.</div></div><button class="iconbtn" data-act="reviewcancel">Close</button></div>' +
+    '<div class="field"><label>Outcome</label><select id="rvOutcome">' + ['No material change','Thesis strengthened','Thesis weakened','Thesis falsified','Research closed'].map(x => '<option>' + x + '</option>').join('') + '</select></div>' +
+    '<div class="field"><label>What changed, and what evidence caused it?</label><textarea id="rvNote" placeholder="Separate new facts from price movement and emotion."></textarea></div>' +
+    '<div class="field"><label>Confidence after review (1–5)</label><select id="rvConfidence">' + [1,2,3,4,5].map(n => '<option value="' + n + '"' + (r.confidence === n ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></div>' +
+    '<div class="field"><label>Next review</label><input id="rvNext" type="date" value="' + dateInputValue(Date.now() + 90 * 86400000) + '"></div>' +
+    '<div style="display:flex;gap:9px;margin-top:16px"><button class="btn pri" data-act="reviewsave">Save review</button><button class="btn" data-act="reviewcancel">Cancel</button></div></div></div>';
 }
 
 /* ============ tabs ============ */
@@ -737,18 +1023,20 @@ function renderHome() {
   const syms = loadedSyms().filter(s => INDICES.indexOf(s) < 0);
   const ranked = syms.slice().sort((x, y) => ana(y).score - ana(x).score);
   const favs = state.profile.favs.filter(s => state.series[s] && ana(s));
+  const dueResearch = Object.values(state.profile.research || {}).filter(r => r.status !== 'closed' && r.reviewAt <= Date.now() + 7 * 86400000).sort((a, b) => a.reviewAt - b.reviewAt);
 
   let uniNote = '';
   if (state.live && syms.length < UNIVERSE.length - INDICES.length && !state.loadingUni) {
-    uniNote = '<div class="card" style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px"><span style="color:var(--soft);font-size:14px">Only ' + syms.length + ' of ' + (UNIVERSE.length - 3) + ' universe stocks are loaded in live mode. Loading the rest uses about ' + (UNIVERSE.length - 3 - syms.length) + ' API credits and takes a few minutes on the free tier.</span><button class="btn" data-act="loaduni">Load full universe</button></div>';
+    uniNote = '<div class="card" style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:14px"><span style="color:var(--soft);font-size:14px">Only ' + syms.length + ' of ' + (UNIVERSE.length - 3) + ' universe stocks are loaded from ' + esc(providerInfo(providerId()).name) + '. Loading the rest uses about ' + (UNIVERSE.length - 3 - syms.length) + ' API credits and is rate limited automatically.</span><button class="btn" data-act="loaduni">Load full universe</button></div>';
   }
-  if (state.loadingUni) uniNote = '<div class="card" style="margin-top:14px;color:var(--soft);font-size:14px">Loading universe: ' + state.loadedLive + ' of ' + UNIVERSE.length + ' fetched. The free tier allows 8 calls per minute, so this trickles in.</div>';
+  if (state.loadingUni) uniNote = '<div class="card" style="margin-top:14px;color:var(--soft);font-size:14px">Loading universe: ' + state.loadedLive + ' of ' + UNIVERSE.length + ' attempted. ' + esc(providerInfo(providerId()).name) + ' is limited to ' + providerInfo(providerId()).maxPerMin + ' requests per minute in this app.</div>';
 
   return '<div class="h1">' + greeting() + ', ' + esc(state.profile.name) + '</div><div class="sub">' + date + (state.live ? '' : ' &middot; simulated market session') + '</div>' +
-    '<div class="sect"><div class="secthead"><span class="secttitle">Market pulse</span><span class="sectnote">' + (state.live ? 'ETF proxies for the majors' : 'ETF proxies, simulated') + '</span></div><div class="grid3">' + idxCards + '</div></div>' +
+    '<div class="sect"><div class="secthead"><span class="secttitle">Market pulse</span><span class="sectnote">' + (state.live ? 'ETF proxies · ' + esc(providerInfo(providerId()).mode) : 'ETF proxies, simulated') + '</span></div><div class="grid3">' + idxCards + '</div></div>' +
     uniNote +
     '<div class="sect"><div class="secthead"><span class="secttitle">Strongest composites</span><span class="sectnote">highest scores in the loaded set</span></div>' + rowsBlock(ranked.slice(0, 3)) + '</div>' +
     '<div class="sect"><div class="secthead"><span class="secttitle">Weakest composites</span><span class="sectnote">where the maths leans bearish</span></div>' + rowsBlock(ranked.slice(-3).reverse()) + '</div>' +
+    (dueResearch.length ? '<div class="sect"><div class="secthead"><span class="secttitle">Research due</span><span class="sectnote"><span class="clicky" data-act="tab" data-tab="research" style="color:var(--accent)">open ledger</span></span></div><div class="grid2">' + dueResearch.slice(0, 4).map(researchCardHtml).join('') + '</div></div>' : '') +
     (favs.length ? '<div class="sect"><div class="secthead"><span class="secttitle">Your favourites</span><span class="sectnote"><span class="clicky" data-act="tab" data-tab="favs" style="color:var(--accent)">view all</span></span></div>' + rowsBlock(favs.slice(0, 4)) + '</div>' : '') +
     footHtml();
 }
@@ -781,7 +1069,7 @@ function passFilter(a) {
 }
 
 function renderDisc() {
-  const chips = [['all', 'All'], ['buy', 'Buy watch'], ['sell', 'Sell watch'], ['oversold', 'Oversold'], ['overbought', 'Overbought']]
+  const chips = [['all', 'All'], ['buy', 'Bullish research'], ['sell', 'Bearish risk'], ['oversold', 'Oversold'], ['overbought', 'Overbought']]
     .map(c => '<button class="chip' + (state.filter === c[0] ? ' on' : '') + '" data-act="filter" data-f="' + c[0] + '">' + c[1] + '</button>').join('');
   const syms = loadedSyms().filter(s => passFilter(ana(s))).sort((x, y) => ana(y).score - ana(x).score);
   const body = state.loadingUni && !syms.length ? skeletons(8) : rowsBlock(syms);
@@ -808,10 +1096,16 @@ function renderSet() {
     '<button class="btn danger" style="margin-top:10px" data-act="delprofile">Delete profile</button></div>' +
 
     '<div>' +
-    '<div class="card"><div class="klabel">Live data</div>' +
-    '<p style="color:var(--soft);font-size:14px;margin-bottom:12px">Vantage uses the Twelve Data API for daily bars. The free plan allows 8 calls per minute and 800 per day, which this app throttles to automatically. Your key is stored only in this browser' + (store.persistent ? '' : ' (and this preview cannot persist it)') + '.</p>' +
-    '<div class="field"><label>Twelve Data API key</label><input id="apikey" value="' + esc(DB.settings.apiKey) + '" placeholder="paste key from twelvedata.com" data-enter="savekey"></div>' +
-    '<div style="display:flex;gap:9px;margin-top:12px;flex-wrap:wrap"><button class="btn pri" data-act="savekey">Save and test</button><button class="btn" data-act="clearcache">Clear cached data</button>' + (DB.settings.apiKey ? '<button class="btn" data-act="demomode">Switch to demo</button>' : '') + '</div>' +
+    '<div class="card"><div class="klabel">Market data</div>' +
+    '<p style="color:var(--soft);font-size:14px;margin-bottom:12px">Choose a provider and bring your own API key. A key is stored only after a successful test. Live/EOD failures are never replaced with simulated prices.</p>' +
+    '<div class="field"><label>Provider</label><select id="provider" data-change="provider">' +
+      '<option value="twelvedata"' + (state.providerDraft === 'twelvedata' ? ' selected' : '') + '>Twelve Data — daily bars</option>' +
+      '<option value="massive"' + (state.providerDraft === 'massive' ? ' selected' : '') + '>Massive — US end-of-day</option>' +
+    '</select></div>' +
+    '<p style="color:var(--faint);font-size:12.5px;margin-top:8px">' + esc(providerInfo(state.providerDraft).note) + '</p>' +
+    '<div class="field"><label>' + esc(providerInfo(state.providerDraft).name) + ' API key</label><input id="apikey" type="password" autocomplete="off" value="' + esc(providerKey(state.providerDraft)) + '" placeholder="paste your personal API key" data-enter="savekey"></div>' +
+    '<div style="display:flex;gap:9px;margin-top:12px;flex-wrap:wrap"><button class="btn pri" data-act="savekey">Test and activate</button><button class="btn" data-act="clearcache">Clear session cache</button>' + (hasValidatedProvider() ? '<button class="btn" data-act="demomode">Switch to demo</button>' : '') + '</div>' +
+    (DB.settings.validated && DB.settings.validated[state.providerDraft] ? '<div style="color:var(--up);font-size:12.5px;margin-top:10px">Validated ' + shortDate(DB.settings.validatedAt[state.providerDraft]) + '.</div>' : '') +
     (state.netBlocked ? '<div class="err" style="text-align:left">Network calls are blocked in this environment, so live mode cannot run here. Download the file and open it locally or host it on GitHub Pages.</div>' : '') +
     '</div>' +
 
@@ -826,12 +1120,12 @@ function renderSet() {
     '<span>Scores compare setups against each other. They are a screen for further reading, not an instruction.</span></div></details></div>' +
 
     '<div class="card" style="margin-top:14px"><div class="klabel">About</div>' +
-    '<p style="color:var(--soft);font-size:14px">Vantage is a single file app. Profiles, PINs and favourites live in your browser storage. The PIN separates profiles on a shared device; it is not real security, since browser storage is readable by anyone with devtools access.</p></div>' +
+    '<p style="color:var(--soft);font-size:14px">Vantage is a single file app. Profiles, favourites, theses, versions and reviews live in your browser storage. The PIN separates profiles on a shared device; it is not real security, since browser storage is readable by anyone with devtools access. Export/backup is not yet included.</p></div>' +
     '</div></div>' + footHtml();
 }
 
 function footHtml() {
-  return '<div class="foot">Vantage summarises past price behaviour with standard technical statistics. Signals are descriptive, not predictive, and nothing here is financial advice.' + (state.live ? ' Live data by Twelve Data, cached for 15 minutes.' : ' Demo mode shows a simulated market generated on your device.') + '</div>';
+  return '<div class="foot">Vantage summarises past price behaviour with standard technical statistics. Signals are descriptive, not predictive, and nothing here is financial advice.' + (state.live ? ' Data by ' + esc(providerInfo(providerId()).name) + ', cached in this session for 15 minutes.' : ' Demo mode shows a simulated market generated on your device.') + '</div>';
 }
 
 /* ============ detail overlay ============ */
@@ -861,11 +1155,12 @@ function renderDetail() {
   ].map(x => '<div class="stat"><div style="font-size:11px;color:var(--faint);letter-spacing:.08em;text-transform:uppercase">' + x[0] + '</div><div class="num" style="font-weight:600;margin-top:3px">' + x[1] + '</div></div>').join('');
 
   return '<div class="ovl" data-act="close"><div class="panel" data-stop="1">' +
-    '<div class="panelhead"><div style="flex:1"><div style="display:flex;align-items:center;gap:10px"><b class="sym" style="font-size:17px">' + esc(sym) + '</b><span class="nm">' + esc(m.n) + '</span><span class="srcpill">' + (s.src === 'live' ? 'LIVE' : 'SIMULATED') + '</span></div>' +
+    '<div class="panelhead"><div style="flex:1"><div style="display:flex;align-items:center;gap:10px"><b class="sym" style="font-size:17px">' + esc(sym) + '</b><span class="nm">' + esc(m.n) + '</span><span class="srcpill' + sourceClass(s) + '">' + esc(sourceLabel(s)) + '</span></div>' +
     '<div class="bigprice num">' + money(a.price) + ' <span class="chg ' + chgCls(a.chg1d) + '" style="font-size:15px">' + pct(a.chg1d) + '</span></div></div>' +
+    '<button class="btn" data-act="researchfromstock" data-sym="' + esc(sym) + '">' + (researchFor(sym) ? 'Open thesis' : 'Start thesis') + '</button>' +
     '<button class="star' + (isFav(sym) ? ' on' : '') + '" data-act="star" data-sym="' + esc(sym) + '">' + starSvg(isFav(sym)) + '</button>' +
     '<button class="iconbtn" data-act="close">Close</button></div>' +
-    '<div style="margin-top:14px">' + badge(a) + '</div>' +
+    dataHealthHtml(s) + '<div style="margin-top:14px">' + badge(a) + '</div>' +
     '<div style="margin-top:14px">' + pillarGauge('Trend', a.pillars.T) + pillarGauge('Momentum', a.pillars.M) + pillarGauge('Stretch', a.pillars.S) + '</div>' +
     (flags ? '<div class="chips" style="margin-top:14px">' + flags + '</div>' : '') +
     '<div class="chartbox"><div class="klabel">Price, 20 and 50 day averages, Bollinger band</div><canvas id="cvPrice" height="300"></canvas></div>' +
@@ -873,7 +1168,7 @@ function renderDetail() {
     '<div class="chartbox"><div class="klabel">MACD 12 26 9</div><canvas id="cvMACD" height="130"></canvas></div>' +
     '<div class="statgrid" style="margin-top:14px">' + stats + '</div>' +
     '<div class="narr">' + a.notes.map(n => '<p>' + esc(n) + '</p>').join('') + '</div>' +
-    '<div class="foot">Descriptive statistics on past prices, not advice. ' + (s.src === 'live' ? 'Data by Twelve Data.' : 'This series is simulated.') + '</div>' +
+    '<div class="foot">Descriptive statistics on past prices, not advice. ' + (s.src === 'live' ? 'Data by ' + esc(providerInfo(s.provider).name) + '. Split adjusted: ' + (s.adjustedSplits ? 'yes' : 'unknown') + '; dividend adjusted: ' + (s.adjustedDividends ? 'yes' : 'no') + '.' : 'This series is simulated.') + '</div>' +
     '</div></div>';
 }
 
@@ -882,18 +1177,24 @@ function renderDetail() {
 function render() {
   const app = document.getElementById('app');
   if (!state.profile) { app.innerHTML = renderLock(); return; }
-  const tabs = [['home', 'Home'], ['favs', 'Favourites'], ['disc', 'Discover'], ['set', 'Settings']]
+  const tabs = [['home', 'Home'], ['favs', 'Favourites'], ['disc', 'Discover'], ['research', 'Research'], ['set', 'Settings']]
     .map(t => '<button class="tab' + (state.tab === t[0] ? ' on' : '') + '" data-act="tab" data-tab="' + t[0] + '">' + t[1] + '</button>').join('');
-  const main = state.tab === 'home' ? renderHome() : state.tab === 'favs' ? renderFavs() : state.tab === 'disc' ? renderDisc() : renderSet();
+  const main = state.tab === 'home' ? renderHome() : state.tab === 'favs' ? renderFavs() : state.tab === 'disc' ? renderDisc() : state.tab === 'research' ? renderResearch() : renderSet();
+  const errorCount = Object.keys(state.errors).length;
+  const modeText = state.live ? providerInfo(providerId()).short : 'Demo';
   app.innerHTML =
     '<div class="topbar"><span class="wordmark"><i>V</i>antage</span>' +
-    '<span class="modepill ' + (state.live ? 'live' : 'demo') + '">' + (state.live ? 'Live' : 'Demo') + '</span><span class="spacer"></span>' +
+    '<span class="modepill ' + (state.live ? (errorCount ? 'stale' : 'live') : 'demo') + '">' + esc(modeText) + '</span><span class="spacer"></span>' +
     '<button class="iconbtn" data-act="refresh">Refresh</button>' +
     '<button class="profilechip" data-act="logout" title="Lock"><span class="avatar">' + esc(state.profile.name[0].toUpperCase()) + '</span>' + esc(state.profile.name) + '</button></div>' +
-    (state.netBlocked && state.live ? '<div class="banner">Live requests are blocked here, showing simulated data instead. Run the file locally or on GitHub Pages for live quotes.</div>' : '') +
+    (state.netBlocked && state.live ? '<div class="banner">Market-data requests are blocked in this environment. Vantage will show only previously loaded data; it will not substitute simulated prices.</div>' : '') +
+    (errorCount && state.live ? '<div class="banner">' + errorCount + ' symbol' + (errorCount === 1 ? '' : 's') + ' could not be refreshed. Open a stock or Settings for details. No simulated data has been substituted.</div>' : '') +
     (store.persistent ? '' : '<div class="banner">Preview sandbox: nothing persists after this session. Download the file for real storage.</div>') +
     '<div class="tabs">' + tabs + '</div><div class="wrap">' + main + '</div>' +
-    (state.detail ? renderDetail() : '');
+    (state.detail ? renderDetail() : '') +
+    (state.researchDetail ? renderResearchDetail() : '') +
+    (state.researchEdit ? renderResearchEditor() : '') +
+    (state.reviewing ? renderReviewEditor() : '');
   requestAnimationFrame(drawAll);
 }
 
@@ -1084,7 +1385,7 @@ async function actMkProfile() {
   if (pin !== pin2) { state.lock.err = 'The PINs do not match.'; return render(); }
   const salt = makeSalt();
   const hash = await hashPin(salt, pin);
-  const p = { id: 'p' + Date.now(), name, salt, hash, favs: [], createdAt: Date.now() };
+  const p = { id: 'p' + Date.now(), name, salt, hash, favs: [], research: {}, journal: [], createdAt: Date.now() };
   DB.profiles.push(p); saveDB();
   state.profile = p; state.lock = { pid: null, creating: false, err: '' };
   ensureBaseData(); render();
@@ -1099,24 +1400,106 @@ async function actPinOk() {
   ensureBaseData(); render();
 }
 
+function journalEvent(type, symbol, summary) {
+  if (!state.profile.journal) state.profile.journal = [];
+  state.profile.journal.push({ at: Date.now(), type, symbol, summary });
+}
+function readResearchForm() {
+  const prior = state.researchEdit || newResearch('');
+  const d = document.getElementById('rReviewAt').value;
+  return {
+    symbol: (document.getElementById('rSym').value || '').trim().toUpperCase(),
+    depth: document.getElementById('rDepth').value,
+    thesis: (document.getElementById('rThesis').value || '').trim(),
+    horizon: (document.getElementById('rHorizon').value || '').trim(),
+    confidence: parseInt(document.getElementById('rConfidence').value, 10),
+    assumptions: splitLines(document.getElementById('rAssumptions').value),
+    falsifiers: splitLines(document.getElementById('rFalsifiers').value),
+    evidence: splitLines(document.getElementById('rEvidence').value),
+    sources: splitLines(document.getElementById('rSources').value),
+    bull: (document.getElementById('rBull').value || '').trim(),
+    base: (document.getElementById('rBase').value || '').trim(),
+    bear: (document.getElementById('rBear').value || '').trim(),
+    reviewAt: d ? new Date(d + 'T12:00:00').getTime() : NaN,
+    status: document.getElementById('rStatus').value,
+    createdAt: prior.createdAt,
+    updatedAt: prior.updatedAt,
+    versions: prior.versions || [], reviews: prior.reviews || [],
+    originalSymbol: prior.originalSymbol || prior.symbol || null
+  };
+}
+function actSaveResearch() {
+  const r = readResearchForm(), g = gateResearch(r);
+  state.researchEdit = r;
+  if (!g.pass) { state.researchErr = g.blockers[0]; return render(); }
+  const oldSym = r.originalSymbol, previous = oldSym ? researchFor(oldSym) : null;
+  if (r.symbol !== oldSym && researchFor(r.symbol)) { state.researchErr = 'A thesis already exists for ' + r.symbol + '.'; return render(); }
+  if (previous) r.versions = (previous.versions || []).concat([researchSnapshot(previous)]);
+  delete r.originalSymbol;
+  r.createdAt = previous ? previous.createdAt : Date.now();
+  r.updatedAt = Date.now();
+  if (oldSym && oldSym !== r.symbol) delete state.profile.research[oldSym];
+  state.profile.research[r.symbol] = r;
+  journalEvent(previous ? 'thesis_updated' : 'thesis_created', r.symbol, previous ? 'Thesis updated and prior version preserved.' : 'Research thesis created.');
+  saveDB();
+  state.researchEdit = null; state.researchErr = ''; state.researchDetail = r.symbol; state.tab = 'research';
+  if (!state.series[r.symbol]) getSeries(r.symbol).then(() => render());
+  toast(previous ? 'Thesis updated' : 'Thesis created'); render();
+}
+function actSaveReview() {
+  const r = researchFor(state.reviewing); if (!r) return;
+  const outcome = document.getElementById('rvOutcome').value;
+  const note = (document.getElementById('rvNote').value || '').trim();
+  if (note.length < 10) return toast('Record at least a short evidence-based note');
+  const confidence = parseInt(document.getElementById('rvConfidence').value, 10);
+  const next = document.getElementById('rvNext').value;
+  if (!next) return toast('Set the next review date');
+  r.versions = (r.versions || []).concat([researchSnapshot(r)]);
+  r.reviews = r.reviews || [];
+  r.reviews.push({ at: Date.now(), outcome, note, confidence });
+  r.confidence = confidence;
+  r.reviewAt = new Date(next + 'T12:00:00').getTime();
+  if (outcome === 'Thesis strengthened') r.status = 'strengthened';
+  if (outcome === 'Thesis weakened') r.status = 'weakened';
+  if (outcome === 'Thesis falsified') r.status = 'falsified';
+  if (outcome === 'Research closed') r.status = 'closed';
+  r.updatedAt = Date.now();
+  journalEvent('review_recorded', r.symbol, outcome + ': ' + note);
+  saveDB(); state.reviewing = null; state.researchDetail = r.symbol;
+  toast('Review recorded'); render();
+}
+
 async function actSaveKey() {
   const key = (document.getElementById('apikey').value || '').trim();
-  DB.settings.apiKey = key; saveDB();
-  if (!key) { state.live = false; toast('Key cleared, back to demo mode'); return render(); }
-  toast('Testing key with AAPL...');
-  state.live = true;
+  const id = state.providerDraft;
+  if (!key) {
+    DB.settings.apiKeys[id] = '';
+    DB.settings.validated[id] = false;
+    DB.settings.validatedAt[id] = null;
+    if (providerId() === id) state.live = false;
+    saveDB(); state.series = {}; state.errors = {}; ensureBaseData();
+    toast('Key cleared'); return render();
+  }
+  toast('Testing ' + providerInfo(id).name + ' with AAPL...');
   try {
-    await throttleSlot();
-    const s = await fetchTD('AAPL');
+    await throttleSlot(id);
+    const s = await fetchProvider('AAPL', id, key);
+    DB.settings.provider = id;
+    DB.settings.apiKeys[id] = key;
+    DB.settings.validated[id] = true;
+    DB.settings.validatedAt[id] = Date.now();
+    saveDB();
+    state.live = true;
+    state.series = {};
+    state.errors = {};
     state.series.AAPL = s; delete anaCache.AAPL;
     state.netBlocked = false;
-    Object.keys(state.series).forEach(k => { if (state.series[k].src === 'sim') delete state.series[k]; });
     Object.keys(anaCache).forEach(k => delete anaCache[k]);
     ensureBaseData();
-    toast('Live mode on');
+    toast(providerInfo(id).name + ' activated');
   } catch (e) {
-    if (e instanceof TypeError) { state.netBlocked = true; toast('Network blocked here, key saved for local use'); }
-    else { state.live = false; toast('Key rejected: ' + e.message); }
+    if (e instanceof TypeError) state.netBlocked = true;
+    toast('Not activated: ' + (e.message || 'request failed'));
   }
   render();
 }
@@ -1145,8 +1528,8 @@ async function actSearch() {
   if (!/^[A-Z.]{1,8}$/.test(q)) return toast('Enter a ticker symbol');
   if (state.session.indexOf(q) < 0 && !UNIVERSE.some(u => u.s === q)) state.session.push(q);
   toast(state.live ? 'Fetching ' + q + '...' : 'Generating ' + q);
-  await getSeries(q);
-  if (!ana(q)) toast('Not enough data for ' + q);
+  const s = await getSeries(q);
+  if (!s || !ana(q)) { toast(state.errors[q] || 'Not enough data for ' + q); return render(); }
   state.detail = q; render();
 }
 
@@ -1162,7 +1545,7 @@ async function actLoadUni() {
 
 function ensureBaseData() {
   if (!state.live) {
-    UNIVERSE.forEach(u => { if (!state.series[u.s]) { const s = genDemoSeries(u.s); s.fetchedAt = Date.now(); state.series[u.s] = s; } });
+    UNIVERSE.forEach(u => { if (!state.series[u.s] || state.series[u.s].src !== 'sim') { const s = genDemoSeries(u.s); s.fetchedAt = Date.now(); s.lastBarAt = s.t[s.t.length - 1]; s.status = 'simulated'; s.provider = 'demo'; state.series[u.s] = s; } });
   } else {
     const startup = INDICES.concat(state.profile ? state.profile.favs : []).concat(['AAPL', 'NVDA', 'MSFT']);
     Array.from(new Set(startup)).forEach(sym => { getSeries(sym).then(() => render()); });
@@ -1179,7 +1562,7 @@ document.addEventListener('click', ev => {
   const act = el.getAttribute('data-act');
   ev.stopPropagation();
   switch (act) {
-    case 'tab': state.tab = el.getAttribute('data-tab'); state.detail = null; render(); break;
+    case 'tab': state.tab = el.getAttribute('data-tab'); state.detail = null; state.researchDetail = null; state.researchEdit = null; state.reviewing = null; render(); break;
     case 'open': state.detail = el.getAttribute('data-sym'); hoverIdx = null; getSeries(state.detail).then(() => render()); render(); break;
     case 'close': state.detail = null; render(); break;
     case 'star': {
@@ -1195,12 +1578,40 @@ document.addEventListener('click', ev => {
     case 'mkprofile': actMkProfile(); break;
     case 'pin-ok': actPinOk(); break;
     case 'savekey': actSaveKey(); break;
-    case 'demomode': state.live = false; toast('Demo mode, key kept in settings'); ensureBaseData(); render(); break;
-    case 'clearcache': state.series = {}; Object.keys(anaCache).forEach(k => delete anaCache[k]); ensureBaseData(); toast('Cache cleared'); render(); break;
-    case 'refresh': state.series = {}; Object.keys(anaCache).forEach(k => delete anaCache[k]); ensureBaseData(); toast(state.live ? 'Refreshing live data' : 'Regenerated demo market'); render(); break;
+    case 'demomode': state.live = false; state.series = {}; state.errors = {}; toast('Demo mode, validated key kept'); ensureBaseData(); render(); break;
+    case 'clearcache': state.series = {}; state.errors = {}; Object.keys(anaCache).forEach(k => delete anaCache[k]); ensureBaseData(); toast('Session cache cleared'); render(); break;
+    case 'refresh': state.series = {}; state.errors = {}; Object.keys(anaCache).forEach(k => delete anaCache[k]); ensureBaseData(); toast(state.live ? 'Refreshing market data' : 'Regenerated demo market'); render(); break;
     case 'filter': state.filter = el.getAttribute('data-f'); render(); break;
     case 'search': actSearch(); break;
     case 'loaduni': actLoadUni(); break;
+    case 'researchnew': state.researchEdit = newResearch(''); state.researchErr = ''; state.researchDetail = null; render(); break;
+    case 'researchopen': state.researchDetail = el.getAttribute('data-sym'); state.researchEdit = null; state.detail = null; render(); break;
+    case 'researchclose': state.researchDetail = null; render(); break;
+    case 'researchcancel': state.researchEdit = null; state.researchErr = ''; render(); break;
+    case 'researchedit': {
+      const r = researchFor(el.getAttribute('data-sym'));
+      if (r) { state.researchEdit = clone(r); state.researchEdit.originalSymbol = r.symbol; state.researchDetail = null; state.researchErr = ''; render(); }
+      break;
+    }
+    case 'researchfromstock': {
+      const sym = el.getAttribute('data-sym');
+      state.detail = null; state.tab = 'research';
+      if (researchFor(sym)) state.researchDetail = sym;
+      else { state.researchEdit = newResearch(sym); state.researchEdit.originalSymbol = null; state.researchErr = ''; }
+      render(); break;
+    }
+    case 'researchsave': actSaveResearch(); break;
+    case 'researchreview': state.reviewing = el.getAttribute('data-sym'); state.researchDetail = null; render(); break;
+    case 'reviewcancel': state.reviewing = null; render(); break;
+    case 'reviewsave': actSaveReview(); break;
+    case 'researchdelete': {
+      const sym = el.getAttribute('data-sym');
+      if (window.confirm('Delete the research thesis for ' + sym + '? This cannot be undone.')) {
+        delete state.profile.research[sym]; journalEvent('thesis_deleted', sym, 'Research thesis deleted.'); saveDB();
+        state.researchDetail = null; toast('Thesis deleted'); render();
+      }
+      break;
+    }
     case 'savename': {
       const v = (document.getElementById('pname').value || '').trim();
       if (v) { state.profile.name = v; saveDB(); toast('Name saved'); render(); }
@@ -1212,7 +1623,14 @@ document.addEventListener('click', ev => {
 });
 
 document.addEventListener('keydown', ev => {
-  if (ev.key === 'Escape' && state.detail) { state.detail = null; render(); return; }
+  if (ev.key === 'Escape') {
+    if (state.reviewing) state.reviewing = null;
+    else if (state.researchEdit) { state.researchEdit = null; state.researchErr = ''; }
+    else if (state.researchDetail) state.researchDetail = null;
+    else if (state.detail) state.detail = null;
+    else return;
+    render(); return;
+  }
   if (ev.key !== 'Enter') return;
   const t = ev.target;
   if (t && t.getAttribute && t.getAttribute('data-enter')) {
@@ -1226,15 +1644,25 @@ document.addEventListener('keydown', ev => {
   }
 });
 
+document.addEventListener('change', ev => {
+  const t = ev.target;
+  if (t && t.getAttribute && t.getAttribute('data-change') === 'provider') {
+    state.providerDraft = t.value === 'massive' ? 'massive' : 'twelvedata';
+    state.netBlocked = false;
+    render();
+  }
+});
+
 let rsz = null;
 window.addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => requestAnimationFrame(drawAll), 200); });
 
 /* ============ init ============ */
 
 loadDB();
-state.live = !!DB.settings.apiKey;
+state.providerDraft = providerId();
+state.live = hasValidatedProvider();
 if (!state.live) {
-  UNIVERSE.forEach(u => { const s = genDemoSeries(u.s); s.fetchedAt = Date.now(); state.series[u.s] = s; });
+  UNIVERSE.forEach(u => { const s = genDemoSeries(u.s); s.fetchedAt = Date.now(); s.lastBarAt = s.t[s.t.length - 1]; s.status = 'simulated'; s.provider = 'demo'; state.series[u.s] = s; });
 }
 render();
 </script>
